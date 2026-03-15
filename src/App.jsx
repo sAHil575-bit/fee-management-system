@@ -20,16 +20,20 @@ function App() {
      {/* <BrowserRouter> */}
       <Routes>
         <Route path="/" element={<AdminLayout />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
         <Route path="/AdminLayout" element={<AdminLayout />} />
         <Route path="/UserLayout" element={<UserLayout />} />
+        <Route path="/profile" element={<Profile/>}/>
+        <Route path="/profile/:id" element={<Profile/>}/>
       </Routes>
     {/* </BrowserRouter> */}
      {/* <Login/> */}
     {/* <Signup/> */}
     
     {/* <AdminLayout/> */}
-    <UserLayout/>
-    <Profile/>
+    {/* <UserLayout/> */}
+    {/* <Profile/> */}
     
     {/* <Left/> */}
     </>

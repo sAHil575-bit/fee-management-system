@@ -1,6 +1,7 @@
 import React from 'react'
 
-const Top = () => {
+
+const Top = ({setshowForm,abc}) => {
   return (
     <div className="bg-gradient-to-r from-teal-300 to-blue-300 p-6 rounded-2xl shadow-md flex justify-between items-center">
             <div>
@@ -12,23 +13,23 @@ const Top = () => {
                 <div>
                   <p>Total Due</p>
                   <p className="text-2xl font-bold bg-white px-2 rounded">
-                    80,000
+                    {abc[0].TotalDue}
                   </p>
                 </div>
 
                 <div>
                   <p>Total Paid</p>
-                  <p className="text-xl">220,000</p>
+                  <p className="text-xl">{abc[0].TotalPaid}</p>
                 </div>
 
                 <div>
                   <p>Next Due Date</p>
-                  <p>October 15, 2024</p>
+                  <p>{abc[0].DueDate}</p>
                 </div>
               </div>
             </div>
 
-            <button className="bg-yellow-500 text-white px-6 py-3 rounded-full shadow-md hover:scale-105 transition">
+            <button onClick={()=>setshowForm(true)} className="bg-yellow-500 text-white px-6 py-3 rounded-full shadow-md hover:scale-105 transition">
               Pay Total Due
             </button>
           </div>

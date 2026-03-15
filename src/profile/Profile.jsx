@@ -1,6 +1,13 @@
 import React from 'react'
-
+import { useParams } from 'react-router-dom'
+import { students } from '../Data';
 const Profile = () => {
+  const{id}=useParams();
+  
+
+const temp =students
+  const student = temp.find((obj)=>obj.id==id);
+  console.log(student)
   return (
     <div className="min-h-screen bg-gradient-to-r from-teal-400 to-green-400 flex flex-col items-center p-10">
 
@@ -27,13 +34,13 @@ const Profile = () => {
           />
 
           <h2 className="text-xl font-semibold mt-4">
-            Ishmam Ahasan Samin
+            {student?.name}
           </h2>
 
           <div className="border-t mt-4 pt-4 text-left text-gray-600">
-            <p><span className="font-semibold">Student ID:</span> 321000001</p>
-            <p><span className="font-semibold">Class:</span> 4</p>
-            <p><span className="font-semibold">Section:</span> A</p>
+            <p><span className="font-semibold">Student ID:</span> {student?.id}</p>
+            <p><span className="font-semibold">Class:</span> {student?.class}</p>
+            <p><span className="font-semibold">Email:</span> {student?.email}</p>
           </div>
         </div>
 
@@ -52,28 +59,48 @@ const Profile = () => {
               <tbody>
 
                 <tr className="border">
-                  <td className="p-2 font-medium">Roll</td>
-                  <td className="p-2">125</td>
+                  <td className="p-2 font-medium">ID:</td>
+                  <td className="p-2">{student?.id}</td>
                 </tr>
 
                 <tr className="border">
-                  <td className="p-2 font-medium">Academic Year</td>
-                  <td className="p-2">2020</td>
+                  <td className="p-2 font-medium">Name:</td>
+                  <td className="p-2">{student?.name}</td>
                 </tr>
 
                 <tr className="border">
-                  <td className="p-2 font-medium">Gender</td>
-                  <td className="p-2">Male</td>
+                  <td className="p-2 font-medium">Email:</td>
+                  <td className="p-2">{student?.email}</td>
                 </tr>
 
                 <tr className="border">
-                  <td className="p-2 font-medium">Religion</td>
-                  <td className="p-2">Group</td>
+                  <td className="p-2 font-medium">Class:</td>
+                  <td className="p-2">{student?.class}</td>
                 </tr>
 
                 <tr className="border">
-                  <td className="p-2 font-medium">Blood</td>
-                  <td className="p-2">B+</td>
+                  <td className="p-2 font-medium">Phone:</td>
+                  <td className="p-2">{student?.phone}</td>
+                </tr>
+
+                 <tr className="border">
+                  <td className="p-2 font-medium">Total Fee:</td>
+                  <td className="p-2">{student?.totalFee}</td>
+                </tr>
+
+                 <tr className="border">
+                  <td className="p-2 font-medium">Due:</td>
+                  <td className="p-2">{student?.due}</td>
+                </tr>
+
+                 <tr className="border">
+                  <td className="p-2 font-medium">Paid:</td>
+                  <td className="p-2">{student?.paid}</td>
+                </tr>
+
+                 <tr className="border">
+                  <td className="p-2 font-medium">Status:</td>
+                  <td className="p-2">{student?.status}</td>
                 </tr>
 
               </tbody>

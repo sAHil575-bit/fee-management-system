@@ -1,14 +1,23 @@
-import React from "react";
+import React, { useState } from "react";
 import Left from "../features/user/components/Left";
 import Top from "../features/user/components/Top";
 import Bottom from "../features/user/components/Bottom";
 import DueForm from "../features/user/components/DueForm";
 
+const fee=[
+  {
+    TotalDue :5000,
+    TotalPaid:4000,
+    DueDate:"January"
+  }
+]
+
 
 
 const Profile = () => {
+  const[showForm,setshowForm]=useState(false)
   return (
-    <div className="min-h-screen bg-gradient-to-r from-[#f5f7fa] to-[#dbeafe] p-6">
+    <div className="min-h-screen bg-gradient-to-r from-[#f5f7fa] to-[#dbeafe]  flex flex-col">
       <h1 className="text-3xl font-bold text-center mb-6">
         Student profile
       </h1>
@@ -25,14 +34,20 @@ const Profile = () => {
 
           {/* SUMMARY CARD */}
           
-          <Top/>
+          <Top setshowForm={setshowForm} abc={fee}/>
 
           {/* PAYMENT TABLE */}
           
           <Bottom/>
         </div>
       </div>
-      <DueForm/>
+      {
+      showForm &&(
+<div className="h-screen w-screen absolute">
+        <DueForm setshowForm={setshowForm} obj={fee[0].TotalDue}/>
+        </div>
+      )}
+      
     </div>
   );
 };
